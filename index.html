@@ -1,0 +1,30 @@
+<python>
+
+  
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+
+@app.route('/api/preguntar', methods=['POST'])
+def preguntar():
+    pregunta = request.json['pregunta']
+    respuesta = mi_funcion_ia(pregunta)
+    return jsonify({'respuesta': respuesta})
+
+app.run(host='192.168.0.1', port=7700)
+Frontend (index.html):
+</python>
+<!--HTML-_>
+<input id="pregunta" type="text">
+<button onclick="preguntar()">Enviar</button>
+<div id="respuesta"></div>
+<script>
+  function preguntar() {
+    fetch('/api/preguntar', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({pregunta: document.getElementById('pregunta').value})
+    })
+    .then(res => res.json())
+    .then(data => document.getElementById('respuesta').innerText = data.respuesta);
+  }
+</script>
