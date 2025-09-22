@@ -1,4 +1,5 @@
-<python>
+@ {
+
 
   
 from flask import Flask, request, jsonify
@@ -12,8 +13,10 @@ def preguntar():
 
 app.run(host='192.168.0.1', port=7700)
 Frontend (index.html):
-</python>
-<!--HTML-_>
+
+
+}
+<!--HTML-->
 <input id="pregunta" type="text">
 <button onclick="preguntar()">Enviar</button>
 <div id="respuesta"></div>
